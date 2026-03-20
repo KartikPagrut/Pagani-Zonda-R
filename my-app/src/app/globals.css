@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pagani-black: #1a1a1a;
+  --color-pagani-gold: #D4AF37;
+  --color-bright-gold: #FFD700;
+  --color-carbon-gray: #2a2a2a;
+  --font-orbitron: var(--font-orbitron), sans-serif;
+  --font-rajdhani: var(--font-rajdhani), sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-pagani-black);
+    color: white;
+  }
+  ::selection {
+    background-color: var(--color-pagani-gold);
+    color: var(--color-pagani-black);
+  }
+
+  /* Custom Yellow Scrollbar - Chrome, Safari, Edge */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #1a1a1a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: #D4AF37; /* Yellow / Pagani Gold */
+    border-radius: 6px;
+    border: 3px solid #1a1a1a;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #FFD700; /* Brighter Yellow on hover */
+  }
+
+  /* Custom Yellow Scrollbar - Firefox */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #D4AF37 #1a1a1a;
+  }
+}
+
+/* Hide NextJS Dev Indicators */
+#next-build-indicator, 
+[data-nextjs-route-announcer],
+nextjs-portal,
+div[data-nextjs-toast],
+.nextjs-static-indicator-toast-wrapper {
+  display: none !important;
+}
